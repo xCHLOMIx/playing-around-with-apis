@@ -11,7 +11,7 @@ then
 else
     echo "export default '$api_key'" | sudo tee /home/$USER/playing-around-with-apis/key.mjs;
 
-    sudo sed -i 's/application\/javascript                           js;/application\/javascript                           js mjs;/' /etc/nginx/mime.types
+    sudo sed -i 's/application\/javascript                js;/application\/javascript                js mjs;/' /etc/nginx/mime.types
     echo -e "events {}\nhttp {\n    server {\n      listen 80;\n        include /etc/nginx/mime.types;\n    \n      root /home/$USER/playing-around-with-apis;\n        index index.html;\n }\n}" | sudo tee /etc/nginx/nginx.conf
     sudo nginx -s reload
 fi
