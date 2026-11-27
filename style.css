@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+:root {
+    --background: #F5F5F0;
+    --primary: #5D866C;
+    --whatever: #C2A68C;
+    --whatelse: #E6D8C3;
+    --border: #CCCCCC;
+}
+
+* {
+    font-family: Inter;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    background-color: var(--background);
+}
+
+h1 {
+    font-family: Instrument Serif;
+    font-size: 52px;
+}
+
+main#no-query {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+form#search-form {
+    background-color: white;
+    height: max-content;
+    padding-right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 1000px;
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+}
+
+#search-form button {
+    cursor: pointer;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    height: 48px;
+    padding: 0px 24px;
+    border-radius: 1000px;
+    transition: background .3s ease;
+    font-weight: bold;
+}
+
+#search-form button:hover {
+    background-color: hsl(142, 18%, 30%);
+}
+
+#search-form input {
+    flex: 1;
+    padding-left: 24px;
+    outline: none;
+    height: 72px;
+    border: none;
+    background: transparent;
+}
