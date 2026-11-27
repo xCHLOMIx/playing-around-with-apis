@@ -6,9 +6,10 @@ const anotherForm = document.getElementById('search-form-2');
 const bookContainer = document.getElementById('books-container');
 const uiWithNoQuery = document.getElementById('no-query');
 const uiWithQuery = document.getElementById("with-query");
+const dataHandlingForm = document.getElementById("data-handling-form");
 
 // Collect form data
-const handleSearch = async (query) => {
+const handleSearch = async (query, filter, sorting) => {
     bookContainer.innerHTML = `
         <div class="empty">
             <div class="loading">
@@ -18,15 +19,19 @@ const handleSearch = async (query) => {
         </div>
     `;
 
-    const data = await searchBook(query);
-    
+    const data = await searchBook(query, filter, sorting);
+
     updateUI(data);
 }
 
+// Handle first form search
 searchForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const query = document.getElementById("query").value;
+    const query = document.getElementById("query").value.split(" ").join("+");
+
+    global_query = query;
+    document.getElementById("query-2").value = query.split("+").join(" ");
 
     await handleSearch(query);
 })
@@ -35,8 +40,8 @@ searchForm.addEventListener('submit', async (e) => {
 anotherForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const query = document.getElementById("query-2").value;
-    
+    const query = document.getElementById("query-2").value.split(" ").join("+");
+    global_query = query;
 
     await handleSearch(query);
 })
@@ -61,11 +66,27 @@ const updateUI = (data) => {
     bookContainer.innerHTML = htmlCode;
 }
 
+// Handling filter and sorting
+const handleData = async () => {
+    const filter = document.querySelector("input[name='filter']:checked")?.value;
+    const sort = document.querySelector('input[name="sorting"]:checked')?.value;
+    console.log(filter, sort)
+    handleSearch(global_query, filter, sort);
+}
+
+dataHandlingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    await handleData();
+})
+
 // Utils
-const searchBook = async (query) => {
-    const result = await fetch(`${url}&q=${query}`);
+const searchBook = async (query, filter, sorting) => {
+    console.log(filter, sorting)
+    const result = await fetch(`${url}&q=${query}${filter != undefined ? `&filter=${filter}` : ""}${sorting != undefined ? `&orderBy=${sorting}` : ""}`);
+    console.log(`${url}&q=${query}${filter != undefined ? `&filter=${filter}` : ""}${sorting != undefined ? `&orderBy=${sorting}` : ""}`)
     const json = await result.json()
-    const books = json.items.map(({volumeInfo}) => ({
+    const books = json.items.map(({ volumeInfo }) => ({
         title: volumeInfo.title,
         authors: volumeInfo?.authors || "Not available",
         description: volumeInfo.description,
