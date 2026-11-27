@@ -15,7 +15,7 @@
         </form>
     </main>
     <main id="with-query">
-        <div class="main">
+        <div class="main custom">
             <header>
                 <h1>Bookie</h1>
                 <form id="search-form-2">
@@ -25,12 +25,44 @@
             </header>
             <div class="books" id="books-container">
                 <div class="empty">
+                    <!-- <div class="loading">
+                        <img src="./load.png"></img>
+                        <p>Loading...</p>
+                    </div> -->
                     <p>No books found.</p>
                 </div>
             </div>
         </div>
         <aside>
-            <h3>Filters</h3>
+            <form action="" id="data-handling">
+                <div class="content">
+                    <h3>Filter by:</h3>
+                    <div class="filters">
+                        <div class="radio">
+                            <input type="radio" name="filter" id="">
+                            <span>Free E-books</span>
+                        </div>
+                        <div class="radio">
+                            <input type="radio" name="filter" id="">
+                            <span>Paid E-book</span>
+                        </div>
+                    </div>
+
+                    <br>
+                    <h3>Sort by:</h3>
+                    <div class="filters">
+                        <div class="radio">
+                            <input type="radio" name="sorting" id="">
+                            <span>Most relevant</span>
+                        </div>
+                        <div class="radio">
+                            <input type="radio" name="sorting" id="">
+                            <span>Newest</span>
+                        </div>
+                    </div>
+                </div>
+                <button>Search</button>
+            </form>
         </aside>
     </main>
     <script type="module" src="script.js"></script>

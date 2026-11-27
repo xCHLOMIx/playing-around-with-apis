@@ -1,6 +1,6 @@
 import key from "./key.mjs";
 let global_query = "";
-const url = `https://www.googleapis.com/books/v1/volumes?key=${key}`;
+const url = `https://www.googleapis.com/books/v1/volumes?key=${key}&maxResults=30`;
 const searchForm = document.getElementById('search-form');
 const anotherForm = document.getElementById('search-form-2');
 const bookContainer = document.getElementById('books-container');
@@ -8,8 +8,16 @@ const uiWithNoQuery = document.getElementById('no-query');
 const uiWithQuery = document.getElementById("with-query");
 
 // Collect form data
-const handleSearch = async () => {
-    const query = document.getElementById("query").value;
+const handleSearch = async (query) => {
+    bookContainer.innerHTML = `
+        <div class="empty">
+            <div class="loading">
+                <img src="./load.png"></img>
+                <p>Loading...</p>
+            </div>
+        </div>
+    `;
+
     const data = await searchBook(query);
     
     updateUI(data);
@@ -17,7 +25,10 @@ const handleSearch = async () => {
 
 searchForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    await handleSearch();
+
+    const query = document.getElementById("query").value;
+
+    await handleSearch(query);
 })
 
 // Handle second form data
@@ -25,9 +36,9 @@ anotherForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const query = document.getElementById("query-2").value;
-    const data = await searchBook(query);
+    
 
-    updateUI(data);
+    await handleSearch(query);
 })
 
 // Update the UI
@@ -39,27 +50,28 @@ const updateUI = (data) => {
             </div>
             <div class="data">
                 <h4>${item.title}</h4>
-                <p>${item.authors?.join(",")}</p>
+                <p>${item.authors}</p>
                 <span>${item.publishedDate}</span>
             </div>
         </div>
     `).join("");
 
-    uiWithNoQuery.classList.add("hid");
+    uiWithNoQuery.style.display = "none";
+    uiWithQuery.style.display = "flex";
     bookContainer.innerHTML = htmlCode;
 }
 
 // Utils
-const searchBook = async (query, genres, authors, sort, sort_direction) => {
+const searchBook = async (query) => {
     const result = await fetch(`${url}&q=${query}`);
     const json = await result.json()
     const books = json.items.map(({volumeInfo}) => ({
         title: volumeInfo.title,
-        authors: volumeInfo.authors,
+        authors: volumeInfo?.authors || "Not available",
         description: volumeInfo.description,
-        image: volumeInfo.imageLinks?.thumbnail,
+        image: volumeInfo?.imageLinks?.thumbnail,
         pageCount: volumeInfo.pageCount,
-        publishedDate: volumeInfo.publishedDate
+        publishedDate: volumeInfo?.publishedDate || "Not available"
     }))
 
     return books;
