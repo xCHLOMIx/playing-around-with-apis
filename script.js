@@ -82,9 +82,12 @@ dataHandlingForm.addEventListener('submit', async (e) => {
 
 // Utils
 const searchBook = async (query, filter, sorting) => {
-    console.log(filter, sorting)
     const result = await fetch(`${url}&q=${query}${filter != undefined ? `&filter=${filter}` : ""}${sorting != undefined ? `&orderBy=${sorting}` : ""}`);
-    console.log(`${url}&q=${query}${filter != undefined ? `&filter=${filter}` : ""}${sorting != undefined ? `&orderBy=${sorting}` : ""}`)
+
+    if (result.status != 200) {
+        alert("There has been a problem on our end!");
+    }
+
     const json = await result.json()
     const books = json.items.map(({ volumeInfo }) => ({
         title: volumeInfo.title,
@@ -93,7 +96,11 @@ const searchBook = async (query, filter, sorting) => {
         image: volumeInfo?.imageLinks?.thumbnail,
         pageCount: volumeInfo.pageCount,
         publishedDate: volumeInfo?.publishedDate || "Not available"
-    }))
+    }));
+
+    if (books.length == 0) {
+        alert("No book found!");
+    }
 
     return books;
 }
