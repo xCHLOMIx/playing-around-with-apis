@@ -70,7 +70,7 @@ const updateUI = (data) => {
 const handleData = async () => {
     const filter = document.querySelector("input[name='filter']:checked")?.value;
     const sort = document.querySelector('input[name="sorting"]:checked')?.value;
-    console.log(filter, sort)
+
     handleSearch(global_query, filter, sort);
 }
 
