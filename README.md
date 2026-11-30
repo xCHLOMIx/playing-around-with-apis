@@ -3,7 +3,7 @@
 Bookie is a web application that searches for books using the Google Books API. Users can search, filter by e-book availability, and sort results by relevance or newest publication.
 
 - **Website:** <https://chlomi.tech>
-- **Demo video:** `<ADD PUBLIC DEMO VIDEO URL>`
+- **Demo video:** <https://youtu.be/dzzCIIjSUAQ>
 - **Repository:** <https://github.com/xCHLOMIx/playing-around-with-apis>
 
 ## Features
@@ -141,4 +141,4 @@ curl -I http://chlomi.tech
 curl -I https://chlomi.tech
 ```
 
-The application was opened at <https://chlomi.tech>, a search was submitted, and the results were verified. Repeated requests are distributed across web-01 and web-02 by HAProxy's round-robin configuration.
+The application was opened at <https://chlomi.tech>. Repeated requests are distributed across web-01 and web-02 by HAProxy's round-robin configuration.
